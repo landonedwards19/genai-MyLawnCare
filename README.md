@@ -61,6 +61,10 @@ The app uses Claude Haiku to read the user's description of their yard, find the
 
 See **[prd-final.md](prd-final.md)** for the final product requirements: the user and problem, the main user journey, what each feature does and its status, the AI's role, how the app is built, what the tests showed, and limitations and next steps.
 
+## Implementation and Ethics Write-Up
+
+See **[implementation-ethics.md](implementation-ethics.md)** for why I chose this problem and AI role, how I built the app with AI and where my own judgment mattered, the main risks and safeguards, two course connections, and what I learned for future ventures.
+
 ## Revision Documentation
 
 See **[revision.md](revision.md)** for:
