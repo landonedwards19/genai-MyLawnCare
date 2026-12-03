@@ -25,7 +25,7 @@ How to use it:
 
 ## Demo Video
 
-**Draft demo (Google Drive):** https://drive.google.com/file/d/1SAYOh2GiqVY1CL48pXkx8nbxbvywwUfd/view?usp=drivesdk
+**Demo (Google Drive):** https://drive.google.com/file/d/1SAYOh2GiqVY1CL48pXkx8nbxbvywwUfd/view?usp=drivesdk
 
 Access has been granted to Emelia Hughes and Samuel Huang.
 
