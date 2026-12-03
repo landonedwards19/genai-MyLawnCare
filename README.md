@@ -43,7 +43,7 @@ The prototype is built and hosted in Replit. All of its code is stored in this r
 
 ## How the AI Works
 
-The app uses Claude Haiku to read the user's description of their yard, find the problems they mention and any fertilizer, weed killer, or seed they say they already put down, and then write a 4 to 6 week plan for mowing, watering, and fertilizing. Before the plan is made, the user can check and uncheck what the AI found. The plan must use measurements from a lawn-care guide, must not repeat a recent treatment too soon, and must fit the week-1 forecast. If the AI breaks those rules, it gets one retry with the reasons, and then the app shows a simpler rule-based plan that follows the same rules. When the user asks for a change, their request is passed to the AI as information only, so it cannot switch off any of these rules.
+The app uses Claude Haiku to read the user's description of their yard, find the problems they mention and any fertilizer, weed killer, or seed they say they already put down, and then writes a 4 to 6 week plan for mowing, watering, and fertilizing. Before the plan is made, the user can check and uncheck what the AI "found". The plan must use measurements from a lawn-care guide, must not repeat a recent treatment too soon, and must fit the week-1 forecast. If the AI breaks those rules, it gets one retry with the reasons, and then the app shows a simpler rule-based plan that follows the same rules. When the user asks for a change, their request is passed to the AI as information only, so it cannot switch off any of these rules.
 
 | Part | Status |
 |---|---|
