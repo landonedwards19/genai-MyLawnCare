@@ -34,6 +34,11 @@
           <h1 id="start-title">My Lawn Care</h1>
           <p class="lede">Tell me what your yard looks like now and what you'd like it to become, and I'll sketch out a simple 4-6 week plan you can actually follow.</p>
           <button type="button" class="btn btn-primary btn-lg" id="start-btn">Let's get started</button>
+          <div class="saved-plan" id="saved-plan" hidden>
+            <button type="button" class="btn btn-ghost btn-small" id="view-saved-btn">View your last plan</button>
+            <button type="button" class="btn btn-ghost btn-small btn-quiet" id="clear-saved-btn">Clear saved plan</button>
+            <p class="visually-hidden" id="saved-status" role="status" aria-live="polite"></p>
+          </div>
           <ul class="hero-notes" aria-label="What you'll get">
             <li><span class="dot dot-green"></span>When and how high to mow</li>
             <li><span class="dot dot-blue"></span>How much to water, and when</li>
@@ -101,11 +106,16 @@
               </div>
             </div>
 
+            <fieldset class="field treatments">
+              <legend>Have you put anything on your lawn in the last 4 weeks? <span class="optional">(optional)</span></legend>
+              <ul class="treat-list" id="treat-list"></ul>
+            </fieldset>
+
             <div class="actions">
               <button type="button" class="btn btn-ghost" id="back-btn">Back</button>
               <button type="submit" class="btn btn-primary" id="submit-btn">Continue</button>
             </div>
-            <p class="loading" id="loading" role="status" aria-live="polite"></p>
+            <div class="wait" id="yard-wait" hidden></div>
           </form>
         </div>
       </section>
@@ -128,6 +138,23 @@
             <ul class="issue-list" id="missed-list"></ul>
           </details>
 
+          <fieldset class="issues recent">
+            <legend><h3 class="recent-title">Recently applied</h3></legend>
+            <p class="muted" id="treatment-empty">Nothing recent. If you put something down in the last 4 weeks, add it here.</p>
+            <ul class="issue-list" id="treatment-list"></ul>
+            <div class="add-treatment" id="add-treatment">
+              <div class="add-field">
+                <label for="add-treatment-type">Add something</label>
+                <select id="add-treatment-type"></select>
+              </div>
+              <div class="add-field" id="add-treatment-when-wrap">
+                <label for="add-treatment-when">About when?</label>
+              </div>
+              <button type="button" class="btn btn-ghost btn-small" id="add-treatment-btn">Add</button>
+            </div>
+            <p class="visually-hidden" id="treatment-status" role="status" aria-live="polite"></p>
+          </fieldset>
+
           <p class="review-goals" id="review-goals" hidden></p>
           <p class="review-other" id="review-other" hidden></p>
 
@@ -135,7 +162,6 @@
             <button type="button" class="btn btn-ghost" id="edit-btn">Back to edit</button>
             <button type="button" class="btn btn-primary" id="confirm-btn">Looks right. Make my plan.</button>
           </div>
-          <p class="loading" id="plan-loading" role="status" aria-live="polite"></p>
         </div>
       </section>
 
@@ -145,12 +171,51 @@
           <p class="eyebrow">Step 3 of 3</p>
           <p class="plan-banner" id="plan-banner" role="status" hidden>AI plan unavailable. Showing the basic rule-based plan.</p>
           <h2 id="results-title" tabindex="-1">Your lawn plan</h2>
-          <p class="summary-text" id="plan-summary"></p>
-          <dl class="inputs" id="input-summary"></dl>
+          <div class="wait" id="plan-wait" hidden></div>
+          <div class="plan-only">
+            <div class="versions" id="versions" hidden>
+              <p class="version-label" id="version-label" tabindex="-1"></p>
+              <button type="button" class="link-btn" id="prev-version-btn">Back to previous version</button>
+              <button type="button" class="link-btn" id="next-version-btn">Next version</button>
+            </div>
+            <p class="request-note" id="request-note" hidden></p>
+            <p class="treatment-note" id="treatment-note" hidden></p>
+            <p class="summary-text" id="plan-summary"></p>
+            <dl class="inputs" id="input-summary"></dl>
+            <div class="keep" role="group" aria-label="Keep your plan">
+              <button type="button" class="btn btn-ghost btn-small" id="print-btn">Print or save as PDF</button>
+              <button type="button" class="btn btn-ghost btn-small" id="ics-btn">Add to calendar</button>
+              <button type="button" class="btn btn-ghost btn-small" id="copy-btn">Copy plan</button>
+              <p class="keep-status" id="keep-status" role="status" aria-live="polite"></p>
+            </div>
+            <p class="saved-note" id="saved-note">Saved on this device, so you can come back to it from the start page.</p>
+          </div>
         </div>
-        <ol class="weeks" id="weeks"></ol>
-        <p class="sim-note" id="plan-note"></p>
-        <div class="actions center">
+        <ol class="weeks skeleton" id="plan-skeleton" aria-hidden="true">
+          <li class="week skel"><span class="skel-line w30"></span><span class="skel-line w80"></span><span class="skel-line w60"></span></li>
+          <li class="week skel"><span class="skel-line w30"></span><span class="skel-line w70"></span><span class="skel-line w50"></span></li>
+          <li class="week skel"><span class="skel-line w30"></span><span class="skel-line w80"></span><span class="skel-line w40"></span></li>
+        </ol>
+        <section class="forecast plan-only" id="forecast" aria-labelledby="forecast-title" hidden>
+          <h3 id="forecast-title">Week 1 forecast</h3>
+          <ul class="forecast-days" id="forecast-days"></ul>
+          <p class="forecast-note" id="forecast-note"></p>
+        </section>
+        <ol class="weeks plan-only" id="weeks"></ol>
+        <section class="card rewrite plan-only" id="rewrite" aria-labelledby="rewrite-title">
+          <h3 id="rewrite-title">Not quite right?</h3>
+          <label for="rewrite-text">Tell me what to change, e.g. 'I don't have a sprinkler' or 'I can only mow on weekends'.</label>
+          <textarea id="rewrite-text" rows="3" aria-describedby="rewrite-count rewrite-left rewrite-error"></textarea>
+          <p class="hint" id="rewrite-count"></p>
+          <p class="error" id="rewrite-error" role="alert"></p>
+          <div class="actions">
+            <button type="button" class="btn btn-ghost" id="try-again-btn">Try again</button>
+            <button type="button" class="btn btn-primary" id="rewrite-btn">Rewrite my plan</button>
+          </div>
+          <p class="hint" id="rewrite-left"></p>
+        </section>
+        <p class="sim-note plan-only" id="plan-note"></p>
+        <div class="actions center plan-only">
           <button type="button" class="btn btn-primary" id="restart-btn">Start Over</button>
         </div>
       </section>

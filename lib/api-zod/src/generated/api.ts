@@ -43,7 +43,12 @@ export const AnalyzeYardResponse = zod.object({
   "severity": zod.enum(['low', 'medium', 'high'])
 })),
   "goals": zod.array(zod.string()),
-  "otherConcerns": zod.array(zod.string())
+  "otherConcerns": zod.array(zod.string()),
+  "recentTreatments": zod.array(zod.object({
+  "type": zod.enum(['fertilizer', 'weedKiller', 'seed']),
+  "evidence": zod.string().describe('Exact phrase from currentDescription.'),
+  "when": zod.enum(['thisWeek', '1-2weeks', '3-4weeks', 'unknown'])
+})).describe('Treatments the user says they already applied (empty on the keyword fallback).')
 })
 
 
@@ -66,12 +71,47 @@ export const GeneratePlanBody = zod.object({
   "evidence": zod.string()
 })),
   "goals": zod.array(zod.string()),
-  "today": zod.string().regex(generatePlanBodyTodayRegExp).describe('The user\'s local date, YYYY-MM-DD.')
+  "today": zod.string().regex(generatePlanBodyTodayRegExp).describe('The user\'s local date, YYYY-MM-DD.'),
+  "treatments": zod.array(zod.object({
+  "type": zod.enum(['fertilizer', 'weedKiller', 'seed']),
+  "when": zod.enum(['thisWeek', '1-2weeks', '3-4weeks', 'unknown']).describe('"unknown" is treated as "thisWeek".')
+})).optional().describe('Recent treatments the user confirmed on the review screen.'),
+  "rewrite": zod.object({
+  "request": zod.string(),
+  "number": zod.number().int().describe('Which rewrite this is (1 for the first).'),
+  "currentPlan": zod.object({
+  "summary": zod.string(),
+  "weeks": zod.array(zod.object({
+  "week": zod.number().int(),
+  "title": zod.string(),
+  "mow": zod.string(),
+  "water": zod.string(),
+  "fertilize": zod.string(),
+  "extra": zod.array(zod.string()),
+  "why": zod.string().optional().describe('One sentence explaining the week. Absent in the rule-based plan.')
+}))
+})
+}).optional().describe('"Not quite right?" A change request for the current plan. The limits (characters, rewrites per plan) come from lawnGuide.pageLimits and are enforced by the route. An empty request means "try again".\n')
 })
 
 export const GeneratePlanResponse = zod.object({
   "source": zod.enum(['ai', 'fallback']),
   "summary": zod.string(),
+  "treatmentNote": zod.string().optional().describe('One plain sentence on what recent treatments rule out (empty when none).'),
+  "weather": zod.object({
+  "status": zod.enum(['live', 'unavailable']),
+  "updatedAt": zod.string().optional().describe('When the forecast was fetched (ISO time). Only when live.'),
+  "note": zod.string().optional().describe('Shown when the forecast was unavailable.'),
+  "days": zod.array(zod.object({
+  "date": zod.string(),
+  "name": zod.string(),
+  "high": zod.number(),
+  "low": zod.number(),
+  "rain": zod.number().describe('Inches.'),
+  "rainChance": zod.number().nullable().describe('Percent.')
+})).optional()
+}).optional().describe('The forecast week 1 used ("live"), or "unavailable" with the note to show.'),
+  "requestNote": zod.string().optional().describe('For a rewrite, one sentence on anything in the request the rules don\'t allow (or that it wasn\'t applied).'),
   "weeks": zod.array(zod.object({
   "week": zod.number().int(),
   "title": zod.string(),

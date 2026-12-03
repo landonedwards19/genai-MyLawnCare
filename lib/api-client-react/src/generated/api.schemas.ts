@@ -64,11 +64,67 @@ export const YardAnalysisSource = {
   fallback: 'fallback',
 } as const;
 
+export type RecentTreatmentType = typeof RecentTreatmentType[keyof typeof RecentTreatmentType];
+
+
+export const RecentTreatmentType = {
+  fertilizer: 'fertilizer',
+  weedKiller: 'weedKiller',
+  seed: 'seed',
+} as const;
+
+export type RecentTreatmentWhen = typeof RecentTreatmentWhen[keyof typeof RecentTreatmentWhen];
+
+
+export const RecentTreatmentWhen = {
+  thisWeek: 'thisWeek',
+  '1-2weeks': '1-2weeks',
+  '3-4weeks': '3-4weeks',
+  unknown: 'unknown',
+} as const;
+
+export interface RecentTreatment {
+  type: RecentTreatmentType;
+  /** Exact phrase from currentDescription. */
+  evidence: string;
+  when: RecentTreatmentWhen;
+}
+
 export interface YardAnalysis {
   source: YardAnalysisSource;
   issues: YardIssue[];
   goals: string[];
   otherConcerns: string[];
+  /** Treatments the user says they already applied (empty on the keyword fallback). */
+  recentTreatments: RecentTreatment[];
+}
+
+export type TreatmentType = typeof TreatmentType[keyof typeof TreatmentType];
+
+
+export const TreatmentType = {
+  fertilizer: 'fertilizer',
+  weedKiller: 'weedKiller',
+  seed: 'seed',
+} as const;
+
+/**
+ * "unknown" is treated as "thisWeek".
+ */
+export type TreatmentWhen = typeof TreatmentWhen[keyof typeof TreatmentWhen];
+
+
+export const TreatmentWhen = {
+  thisWeek: 'thisWeek',
+  '1-2weeks': '1-2weeks',
+  '3-4weeks': '3-4weeks',
+  unknown: 'unknown',
+} as const;
+
+export interface Treatment {
+  type: TreatmentType;
+  /** "unknown" is treated as "thisWeek". */
+  when: TreatmentWhen;
 }
 
 export type ConfirmedIssueKey = typeof ConfirmedIssueKey[keyof typeof ConfirmedIssueKey];
@@ -85,6 +141,32 @@ export const ConfirmedIssueKey = {
 export interface ConfirmedIssue {
   key: ConfirmedIssueKey;
   evidence: string;
+}
+
+export interface PlanWeek {
+  week: number;
+  title: string;
+  mow: string;
+  water: string;
+  fertilize: string;
+  extra: string[];
+  /** One sentence explaining the week. Absent in the rule-based plan. */
+  why?: string;
+}
+
+export interface CurrentPlan {
+  summary: string;
+  weeks: PlanWeek[];
+}
+
+/**
+ * "Not quite right?" A change request for the current plan. The limits (characters, rewrites per plan) come from lawnGuide.pageLimits and are enforced by the route. An empty request means "try again".
+ */
+export interface PlanRewrite {
+  request: string;
+  /** Which rewrite this is (1 for the first). */
+  number: number;
+  currentPlan: CurrentPlan;
 }
 
 export interface PlanInput {
@@ -107,17 +189,9 @@ export interface PlanInput {
      * @pattern ^[0-9]{4}-[0-9]{2}-[0-9]{2}$
      */
   today: string;
-}
-
-export interface PlanWeek {
-  week: number;
-  title: string;
-  mow: string;
-  water: string;
-  fertilize: string;
-  extra: string[];
-  /** One sentence explaining the week. Absent in the rule-based plan. */
-  why?: string;
+  /** Recent treatments the user confirmed on the review screen. */
+  treatments?: Treatment[];
+  rewrite?: PlanRewrite;
 }
 
 export type LawnPlanSource = typeof LawnPlanSource[keyof typeof LawnPlanSource];
@@ -128,9 +202,45 @@ export const LawnPlanSource = {
   fallback: 'fallback',
 } as const;
 
+export type PlanWeatherStatus = typeof PlanWeatherStatus[keyof typeof PlanWeatherStatus];
+
+
+export const PlanWeatherStatus = {
+  live: 'live',
+  unavailable: 'unavailable',
+} as const;
+
+export interface ForecastDay {
+  date: string;
+  name: string;
+  high: number;
+  low: number;
+  /** Inches. */
+  rain: number;
+  /** Percent. */
+  rainChance: number | null;
+}
+
+/**
+ * The forecast week 1 used ("live"), or "unavailable" with the note to show.
+ */
+export interface PlanWeather {
+  status: PlanWeatherStatus;
+  /** When the forecast was fetched (ISO time). Only when live. */
+  updatedAt?: string;
+  /** Shown when the forecast was unavailable. */
+  note?: string;
+  days?: ForecastDay[];
+}
+
 export interface LawnPlan {
   source: LawnPlanSource;
   summary: string;
+  /** One plain sentence on what recent treatments rule out (empty when none). */
+  treatmentNote?: string;
+  weather?: PlanWeather;
+  /** For a rewrite, one sentence on anything in the request the rules don't allow (or that it wasn't applied). */
+  requestNote?: string;
   weeks: PlanWeek[];
 }
 

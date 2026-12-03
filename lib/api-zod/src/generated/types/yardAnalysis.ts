@@ -5,6 +5,7 @@
  * API specification
  * OpenAPI spec version: 0.1.0
  */
+import type { RecentTreatment } from './recentTreatment';
 import type { YardAnalysisSource } from './yardAnalysisSource';
 import type { YardIssue } from './yardIssue';
 
@@ -13,4 +14,6 @@ export interface YardAnalysis {
   issues: YardIssue[];
   goals: string[];
   otherConcerns: string[];
+  /** Treatments the user says they already applied (empty on the keyword fallback). */
+  recentTreatments: RecentTreatment[];
 }

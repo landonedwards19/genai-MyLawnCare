@@ -6,7 +6,7 @@
  * the same keyword matcher the server falls back to is used here instead, so
  * the review screen always gets the same shape:
  *   { source: "ai" | "fallback", issues: [{ key, status, evidence, severity }],
- *     goals: [...], otherConcerns: [...] }
+ *     goals: [...], otherConcerns: [...], recentTreatments: [{ type, evidence, when }] }
  */
 import { lawnGuide, detectIssues } from "@workspace/lawn-guide";
 
@@ -25,6 +25,7 @@ function localFallback(values) {
     }),
     goals: [],
     otherConcerns: [],
+    recentTreatments: [], // keyword matching doesn't read treatments; the form answers still count
   };
 }
 

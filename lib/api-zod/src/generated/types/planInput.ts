@@ -6,6 +6,8 @@
  * OpenAPI spec version: 0.1.0
  */
 import type { ConfirmedIssue } from './confirmedIssue';
+import type { PlanRewrite } from './planRewrite';
+import type { Treatment } from './treatment';
 
 export interface PlanInput {
   /** @pattern ^[0-9]{5}$ */
@@ -27,4 +29,7 @@ export interface PlanInput {
      * @pattern ^[0-9]{4}-[0-9]{2}-[0-9]{2}$
      */
   today: string;
+  /** Recent treatments the user confirmed on the review screen. */
+  treatments?: Treatment[];
+  rewrite?: PlanRewrite;
 }

@@ -1,3 +1,4 @@
 - [Client IP behind Replit proxy](proxy-client-ip.md) — edge overwrites X-Forwarded-For, so trust proxy=true gives the real client IP for rate limits.
 - [Orval POST client needs dom.iterable](orval-dom-iterable.md) — generated fetch code uses Headers.entries(); api-client-react tsconfig must include "dom.iterable".
 - [AI plan guardrails](ai-plan-guardrails.md) — Haiku ignores season/timing rules in prompts; compute dates/seeding week in code and check numbers.
+- [Headless browser hand checks](headless-browser-checks.md) — CDP script with system Chromium; clipboard needs a real dispatched mouse click.

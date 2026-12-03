@@ -6,10 +6,16 @@
  * OpenAPI spec version: 0.1.0
  */
 import type { LawnPlanSource } from './lawnPlanSource';
+import type { PlanWeather } from './planWeather';
 import type { PlanWeek } from './planWeek';
 
 export interface LawnPlan {
   source: LawnPlanSource;
   summary: string;
+  /** One plain sentence on what recent treatments rule out (empty when none). */
+  treatmentNote?: string;
+  weather?: PlanWeather;
+  /** For a rewrite, one sentence on anything in the request the rules don't allow (or that it wasn't applied). */
+  requestNote?: string;
   weeks: PlanWeek[];
 }
