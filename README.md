@@ -57,6 +57,10 @@ The app uses Claude Haiku to read the user's description of their yard, find the
 | "Not quite right?" rewrites | Working |
 | AI reading uploaded photos | Planned |
 
+## Final PRD
+
+See **[prd-final.md](prd-final.md)** for the final product requirements: the user and problem, the main user journey, what each feature does and its status, the AI's role, how the app is built, what the tests showed, and limitations and next steps.
+
 ## Revision Documentation
 
 See **[revision.md](revision.md)** for:
