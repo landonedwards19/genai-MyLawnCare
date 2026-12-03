@@ -55,3 +55,7 @@ Still needs checking: importing the calendar file into a real Google or Apple Ca
 ## AI Inside the Product
 
 The app uses Claude Haiku to read the user's description of their yard, find the specific problems they mention, and then write a 4 to 6 week plan for mowing, watering, and fertilizing. Before the plan is made, the user can check and uncheck the problems the AI found. The plan must use measurements from a lawn-care guide, and if the AI breaks those rules, the app shows a simpler backup plan instead. The AI also notices fertilizer, weed killer, or seed the user says they already put down, and the plan must not repeat them too soon. Week 1 uses the live forecast for the user's ZIP code. Users can ask the AI to rewrite the plan, but their request is treated as information only, so it cannot override the guide's rules. All AI calls run on the server, never in the browser. Reading photos is not built yet.
+
+## AI In Final Submission
+
+For the final submission, I used Claude Opus to check over my implementation and ethics write up, as well as my prd-final. I prompted it to look for weaknesses in my writing compared to the rubric, and I made my own changes accordingly. I also used it on my final slide, I initially spent the time making my own slide, but felt like it was not eye-popping enough, so I uploaded my original slide to google gemini. After some back and forth, I was able to eventually produce something I felt was visually appealing, but still kept my original text.
