@@ -1,4 +1,5 @@
-# AI-Use Disclosure (Draft)
+# AI-Use Disclosur
+
 
 This disclosure builds on the AI-use record I started in Problem Framing. Return to the [README](README.md).
 
